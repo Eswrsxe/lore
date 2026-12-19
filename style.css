@@ -1,0 +1,59 @@
+@property --tint{syntax:'<color>';inherits:true;initial-value:#d4a24c}
+:root{color-scheme:dark;--blue:#d4a24c;--ice:#ffe9bf;--gold:#e0c47c;--ink:#f3e6cc;--tint:#d4a24c;transition:--tint 3s cubic-bezier(.45,0,.25,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#0b0505;color:var(--ink);font-family:"EB Garamond",Georgia,serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--tint) 28%,transparent),transparent 60%),radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 55%);transition:background 1.5s}
+#vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#060202cc 100%)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,#b32d1e,#ffd27a,var(--gold))}
+main{position:relative;z-index:2}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px}
+.kicker{font:700 11px "Cinzel",Georgia,serif;letter-spacing:.4em;color:var(--blue);opacity:0;animation:up 2s .3s forwards}
+.brand{font:800 clamp(44px,13vw,120px)/.95 "Cinzel",Georgia,serif;letter-spacing:.1em;margin:22px 0;color:#fff;text-shadow:0 0 40px #d4a24caa,0 0 90px #b8381f66;opacity:0;animation:up 2.4s .8s forwards}
+.era{font:700 12px "Cinzel",Georgia,serif;letter-spacing:.38em;color:var(--gold);opacity:0;animation:up 2s 1.6s forwards}
+.lead{max-width:520px;margin:34px auto 0;font-size:clamp(19px,2.8vw,23px);line-height:1.7;color:#e7d3b0;font-style:italic;opacity:0;animation:up 2s 2.2s forwards}
+.start{margin-top:40px;opacity:0;animation:up 2s 2.8s forwards}
+.cta{border:1px solid #d4a24c;background:linear-gradient(180deg,#7a1d16cc,#2a0a08cc);color:#fff;border-radius:999px;padding:15px 30px;font:700 12px "Cinzel",Georgia,serif;letter-spacing:.2em;cursor:pointer;box-shadow:0 0 30px #c8402a55;transition:.25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 45px #e0653a99}
+.hint{display:block;margin-top:14px;font:11px "Cinzel",Georgia,serif;color:#b59a75;letter-spacing:.12em}
+.scroll{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));font:10px "Cinzel",Georgia,serif;letter-spacing:.3em;color:#a58660;animation:bob 2.4s infinite}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(8px);opacity:.5}}
+.chap{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12vh 22px}
+.in{width:min(680px,100%)}
+.eye{font:700 11px "Cinzel",Georgia,serif;letter-spacing:.34em;color:var(--tint);text-align:center;margin-bottom:14px}
+.chap h2{font:800 clamp(28px,6vw,52px)/1.1 "Cinzel",Georgia,serif;text-align:center;letter-spacing:.05em;color:var(--ice);margin:0 0 20px;text-shadow:0 0 30px color-mix(in srgb,var(--tint) 60%,transparent)}
+.orn{width:140px;height:2px;margin:0 auto 46px;background:linear-gradient(90deg,transparent,var(--tint),transparent)}
+.chap p{font-size:clamp(19px,2.7vw,23px);line-height:1.8;margin:0 0 28px;color:#ecdcc0;transition:.8s}
+.k{color:var(--gold);font-weight:600;text-shadow:0 0 16px #e0c47c66}
+.c{color:#ffd9a0;font-style:italic;font-weight:500;text-shadow:0 0 16px #d4a24c77}
+.chap h3{font:700 14px "Cinzel",Georgia,serif;letter-spacing:.2em;color:var(--gold);text-align:center;margin:54px 0 26px}
+.chap blockquote{margin:46px 0;padding:26px 8px;text-align:center;font-size:clamp(23px,3.8vw,33px);line-height:1.4;font-style:italic;color:#fff;border-top:1px solid #d4a24c44;border-bottom:1px solid #d4a24c44;text-shadow:0 0 24px var(--tint)}
+.chap ul{padding:0;list-style:none;margin:0 0 28px}
+.chap li{padding:14px 18px;margin-bottom:10px;border-left:2px solid var(--blue);background:#2a0f0a66;font-size:clamp(18px,2.4vw,21px);line-height:1.5;transition:.8s}
+.rv{opacity:0;transform:translateY(26px);filter:blur(6px)}
+.rv.on{opacity:1;transform:none;filter:none}
+.say{background:linear-gradient(90deg,#d4a24c22,transparent)!important;color:#fff!important;box-shadow:-14px 0 0 #d4a24c22}
+.end{min-height:90svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 22px}
+.end .brand{animation:none;opacity:1;font-size:clamp(40px,10vw,90px)}
+.dock{position:fixed;z-index:40;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px;border-radius:999px;background:#1a0907cc;border:1px solid #8a3b22;backdrop-filter:blur(10px);max-width:96vw}
+.dock button,.dock select{border:1px solid #a8502e;background:#3a110c;color:#fff1d6;border-radius:999px;padding:10px 14px;font:700 11px "Cinzel",Georgia,serif;letter-spacing:.08em;cursor:pointer}
+.dock button.act{background:#b83a22;box-shadow:0 0 18px #d4a24c88}
+.dock select{max-width:110px;font-weight:400}
+nav.map{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:10px}
+nav.map a{width:9px;height:9px;border-radius:50%;background:#6b3a24;display:block;transition:.3s}
+nav.map a.on{background:var(--gold);box-shadow:0 0 12px var(--gold);transform:scale(1.4)}
+.dock,nav.map,#bar{transition:opacity 1s ease}
+.ui-hide .dock,.ui-hide nav.map,.ui-hide #bar{opacity:0;pointer-events:none}
+@media(max-width:560px){nav.map{display:none}.dock select{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+
+.brand{font-family:"Cinzel Decorative","Cinzel",Georgia,serif;font-weight:900;letter-spacing:.06em;background:linear-gradient(180deg,#fff3d0,#e8b04a 55%,#b8381f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 28px #d4a24c88)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,#b8381f33,transparent);pointer-events:none}
+#sin{position:fixed;left:50%;top:50%;width:min(112vw,860px);max-height:90vh;object-fit:contain;transform:translate(-50%,-50%);opacity:0;z-index:0;pointer-events:none;transition:opacity 1.8s ease;}
+#sin.on{opacity:.13}
+.nar{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dock,nav.map,#bar{transition:opacity 1s ease}
+.ui-hide .dock,.ui-hide nav.map,.ui-hide #bar{opacity:0;pointer-events:none}
+#toast{position:fixed;z-index:50;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88vw;padding:12px 18px;border-radius:14px;background:#2a0a08;border:1px solid #d4a24c;color:#fff;font:13px/1.5 "Cinzel",Georgia,serif;text-align:center;opacity:0;transition:opacity .4s}
