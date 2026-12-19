@@ -57,3 +57,8 @@ nav.map a.on{background:var(--gold);box-shadow:0 0 12px var(--gold);transform:sc
 .dock,nav.map,#bar{transition:opacity 1s ease}
 .ui-hide .dock,.ui-hide nav.map,.ui-hide #bar{opacity:0;pointer-events:none}
 #toast{position:fixed;z-index:50;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88vw;padding:12px 18px;border-radius:14px;background:#2a0a08;border:1px solid #d4a24c;color:#fff;font:13px/1.5 "Cinzel",Georgia,serif;text-align:center;opacity:0;transition:opacity .4s}
+
+.foot{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:56px 24px calc(120px + env(safe-area-inset-bottom,0px));text-align:center;font-size:16px;line-height:1.7;color:#b59a75;border-top:1px solid #d4a24c33}
+.foot .ft{font:700 11px "Cinzel",Georgia,serif;letter-spacing:.34em;color:var(--gold);margin-bottom:22px}
+.foot p{margin:0 0 16px}.foot b{color:#e7d3b0;font-weight:500}
+.foot a{color:var(--gold);text-underline-offset:3px}
