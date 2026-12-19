@@ -9,7 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Cinzel:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+/* banner glass: inline para funcionar mesmo com style.css antigo em cache */
+.glass{position:fixed;z-index:25;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + clamp(70px,min(26vw,15svh),130px));overflow:hidden;pointer-events:none;transition:opacity 1s ease;background:rgba(255,235,200,.05);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 100%)}
+.glass img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 42%;opacity:.55}
+.glass:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
+.ui-hide .glass{opacity:0}
+@media(min-width:900px){.glass{height:calc(env(safe-area-inset-top,0px) + 130px)}}
+</style>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="glass" aria-hidden="true"><img src="assets/img/banner.webp" alt="" width="736" height="385" decoding="async" fetchpriority="high"></header>
@@ -43,6 +51,6 @@
   <button id="nar">NARRAR</button>
   <button id="amb">TRILHA</button>
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
